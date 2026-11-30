@@ -26,3 +26,22 @@ test('main host /store/ redirects to the subdomain, keeping locale and query', (
   assert.equal(r('https://3dreamlab.com/'), null);
   assert.equal(r('https://astro-front.vlad-kupriyenko.workers.dev/store/'), null);
 });
+
+test('edgeready site domains send visitors to 3dreamlab.com (temporary)', () => {
+  assert.deepEqual(r('https://edgeready.io/'), { redirect: 'https://3dreamlab.com/', status: 302 });
+  assert.deepEqual(r('https://edgeready.io/sv?x=1'), { redirect: 'https://3dreamlab.com/sv/?x=1', status: 302 });
+  assert.deepEqual(r('https://edgeready.fi/'), { redirect: 'https://3dreamlab.com/fi/', status: 302 });
+  assert.deepEqual(r('https://edgeready.io/store/'), { redirect: 'https://3dreamlab.com/store/', status: 302 });
+});
+
+test('edgeready.app root opens the customer portal', () => {
+  assert.deepEqual(r('https://edgeready.app/'), { redirect: '/app/', status: 302 });
+  assert.equal(r('https://edgeready.app/app/login'), null);
+  assert.equal(r('https://edgeready.app/api/x'), null);
+});
+
+test('the portal moved from 3dreamlab.com/app to edgeready.app', () => {
+  assert.deepEqual(r('https://3dreamlab.com/app/login?x=1'), { redirect: 'https://edgeready.app/app/login?x=1' });
+  assert.deepEqual(r('https://3dreamlab.com/app'), { redirect: 'https://edgeready.app/app' });
+  assert.equal(r('https://3dreamlab.com/apple/'), null);
+});

@@ -19,7 +19,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} · 3DreamLab</title>
+    <title>{title} · EdgeReady</title>
     <meta name="description" content={description} />
     {index ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -29,7 +29,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body>
     <div class="bare">
       <header class="bare__top">
-        <a class="bare__logo" href="/">3DREAMLAB</a>
+        <a class="bare__logo" href="/">EDGEREADY</a>
         <slot name="top" />
       </header>
       <main class="bare__inner">

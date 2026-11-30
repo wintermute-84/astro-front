@@ -25,7 +25,7 @@ export const GET: APIRoute = async ({ locals, cookies, redirect }) => {
   return new Response(body, {
     headers: {
       'Content-Type': 'application/json; charset=utf-8',
-      'Content-Disposition': `attachment; filename="3dreamlab-export-${new Date().toISOString().slice(0, 10)}.json"`,
+      'Content-Disposition': `attachment; filename="edgeready-export-${new Date().toISOString().slice(0, 10)}.json"`,
     },
   });
 };

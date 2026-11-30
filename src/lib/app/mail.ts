@@ -5,7 +5,7 @@ import { OTP, logEvent, mailsToday } from './otp.ts';
 export type Mail = { to: string; subject: string; text: string; replyTo?: string };
 export type MailEnv = { RESEND_OTP_API_KEY?: string };
 
-const FROM = '3DreamLab <login@3dreamlab.com>';
+const FROM = 'EdgeReady <login@3dreamlab.com>';
 
 /**
  * true when Resend accepted it. Never throws; failures are logged without the recipient.
@@ -39,14 +39,14 @@ const oneLine = (s: string) => s.replace(/[\r\n]+/g, ' ').trim();
 
 export const codeMail = (to: string, code: string): Mail => ({
   to,
-  subject: `${code} is your 3DreamLab login code`,
-  text: `Your 3DreamLab login code is ${code}\n\nIt expires in 5 minutes and works once, in the browser where you asked for it.\nIf you didn't try to log in, ignore this email.\n\n3DreamLab · https://3dreamlab.com`,
+  subject: `${code} is your EdgeReady login code`,
+  text: `Your EdgeReady login code is ${code}\n\nIt expires in 5 minutes and works once, in the browser where you asked for it.\nIf you didn't try to log in, ignore this email.\n\nEdgeReady by 3dreamlab · https://edgeready.app`,
 });
 
 export const approvedMail = (to: string, origin: string): Mail => ({
   to,
-  subject: "You're in: 3DreamLab Edge preview",
-  text: `Your request for the 3DreamLab Edge preview is approved.\n\nLog in with this email address (we send a one-time code, no password):\n${origin}/app/login\n\nThe preview is free and best effort, see ${origin}/terms/\nQuestions: just reply to this email.\n\n3DreamLab`,
+  subject: "You're in: EdgeReady preview",
+  text: `Your request for the EdgeReady preview is approved.\n\nLog in with this email address (we send a one-time code, no password):\n${origin}/app/login\n\nThe preview is free and best effort, see ${origin}/terms/\nQuestions: just reply to this email.\n\nEdgeReady by 3dreamlab`,
 });
 
 export const ownerSignupMail = (to: string, r: { email: string; plan: string; company: string | null; note: string | null }, origin: string): Mail => ({

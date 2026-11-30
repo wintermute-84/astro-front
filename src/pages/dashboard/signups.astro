@@ -5,6 +5,7 @@ import Layout from '../../components/dashboard/Layout.astro';
 import { rpc, setFlash } from '../../lib/dashboard/edge';
 import { PLAN_IDS, approveRequest, isPlan, listAllowlist, listSignupRequests, rejectRequest } from '../../lib/app/signup';
 import { approvedMail, sendMail } from '../../lib/app/mail';
+import { PORTAL_ORIGIN } from '../../lib/storeHost';
 import { nowS, siteDb } from '../../lib/app/site';
 
 export const prerender = false;
@@ -19,7 +20,7 @@ if (Astro.request.method === 'POST') {
     const plan = String(fd.get('plan'));
     const email = isPlan(plan) ? await approveRequest(db, id, plan, now) : null;
     if (email) {
-      const sent = await sendMail(db, env, approvedMail(email, Astro.url.origin), now);
+      const sent = await sendMail(db, env, approvedMail(email, PORTAL_ORIGIN), now);
       setFlash(Astro.cookies, sent ? { kind: 'ok', message: `Approved ${email} on ${plan}; "you're in" email sent.` } : { kind: 'err', message: `Approved ${email} on ${plan}, but the email was not sent (key, cap or Resend error). Tell them yourself.` });
     } else setFlash(Astro.cookies, { kind: 'err', message: 'Request not found or already decided.' });
   } else if (action === 'reject') {
