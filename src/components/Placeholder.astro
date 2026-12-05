@@ -10,7 +10,7 @@ import syne800 from '@fontsource/syne/files/syne-latin-800-normal.woff2?url';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>3DreamLab</title>
-    <meta name="description" content="3DreamLab, a small studio in Finland." />
+    <meta name="description" content="3DreamLab" />
     <link rel="canonical" href="https://3dreamlab.com/" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
@@ -23,7 +23,6 @@ import syne800 from '@fontsource/syne/files/syne-latin-800-normal.woff2?url';
   <body>
     <main class="ph">
       <h1 class="heading-xl">3DREAMLAB<span class="accent">.</span></h1>
-      <p class="body-text">A small studio in Finland. Projects live on their own sites.</p>
     </main>
     <footer class="ph__foot">
       <span>© {new Date().getFullYear()} 3DreamLab · Finland</span>
@@ -34,6 +33,8 @@ import syne800 from '@fontsource/syne/files/syne-latin-800-normal.woff2?url';
 
 <style>
   body { min-height: 100vh; display: flex; flex-direction: column; color: var(--white); }
+  /* Fit "3DREAMLAB." on one line on narrow phones. */
+  .ph .heading-xl { font-size: min(var(--heading-xl), 8vw); }
   .ph { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; padding: 6rem 5vw; }
   .ph__foot {
     display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem;
