@@ -7,7 +7,7 @@ const onEdge = stripLocale(Astro.url.pathname) === '/edge/';
 ---
 
 <footer class="footer">
-  <span>© {new Date().getFullYear()} 3DreamLab · {s.footer_country}</span>
+  <span>© {new Date().getFullYear()} {onEdge ? 'EdgeReady' : '3DreamLab'} · {s.footer_country}</span>
   <span>{s.footer_privacy}</span>
   <nav class="footer__links" aria-label="Legal">
     <a href="/privacy/" hreflang="en">{s.footer_privacy_link}</a>

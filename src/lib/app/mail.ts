@@ -40,13 +40,13 @@ const oneLine = (s: string) => s.replace(/[\r\n]+/g, ' ').trim();
 export const codeMail = (to: string, code: string): Mail => ({
   to,
   subject: `${code} is your EdgeReady login code`,
-  text: `Your EdgeReady login code is ${code}\n\nIt expires in 5 minutes and works once, in the browser where you asked for it.\nIf you didn't try to log in, ignore this email.\n\nEdgeReady by 3dreamlab · https://edgeready.app`,
+  text: `Your EdgeReady login code is ${code}\n\nIt expires in 5 minutes and works once, in the browser where you asked for it.\nIf you didn't try to log in, ignore this email.\n\nEdgeReady · https://edgeready.app`,
 });
 
 export const approvedMail = (to: string, origin: string): Mail => ({
   to,
   subject: "You're in: EdgeReady preview",
-  text: `Your request for the EdgeReady preview is approved.\n\nLog in with this email address (we send a one-time code, no password):\n${origin}/app/login\n\nThe preview is free and best effort, see ${origin}/terms/\nQuestions: just reply to this email.\n\nEdgeReady by 3dreamlab`,
+  text: `Your request for the EdgeReady preview is approved.\n\nLog in with this email address (we send a one-time code, no password):\n${origin}/app/login\n\nThe preview is free and best effort, see ${origin}/terms/\nQuestions: just reply to this email.\n\nEdgeReady`,
 });
 
 export const ownerSignupMail = (to: string, r: { email: string; plan: string; company: string | null; note: string | null }, origin: string): Mail => ({

@@ -179,7 +179,7 @@ const en = {
   offers_fork_name: "NO WEBSHOP YET?",
   offers_fork_text: "Products, cart and checkout, ready to open. For a shop with no webshop yet, or one that is slow at its core. Quoted per shop.",
   offers_fork_link: "SEE THE NEW SHOP →",
-  meta_title: 'Slow API. Fast Edge. | 3DreamLab',
+  meta_title: 'Slow API. Fast Edge. | EdgeReady',
   meta_description:
     '€990 latency audits and fixed-scope edge read layers for slow stock, price and PIM APIs. For agencies and B2B teams.',
 };
@@ -360,7 +360,7 @@ const fi: Strings = {
   offers_fork_name: "EI VIELÄ VERKKO­KAUPPAA?",
   offers_fork_text: "Tuotteet, ostoskori ja kassa, valmiina avattavaksi. Kaupalle, jolla ei ole vielä verkkokauppaa tai jonka nykyinen on pohjimmiltaan hidas. Tarjous kauppakohtaisesti.",
   offers_fork_link: "KATSO UUSI VERKKOKAUPPA →",
-  meta_title: "Hidas API. Nopea edge. | 3DreamLab",
+  meta_title: "Hidas API. Nopea edge. | EdgeReady",
   meta_description: "Viiveauditit 990 € ja kiinteän laajuuden edge-lukukerrokset hitaille varastosaldo-, hinta- ja PIM-API:ille. Toimistoille ja B2B-tiimeille.",
   lang_switch_label: "Kieli",
 };
@@ -539,7 +539,7 @@ const sv: Strings = {
   offers_fork_name: "INGEN WEBBSHOP ÄN?",
   offers_fork_text: "Produkter, varukorg och kassa, redo att öppna. För en butik utan webbshop än, eller en som är långsam i grunden. Offert per butik.",
   offers_fork_link: "SE DEN NYA WEBBSHOPEN →",
-  meta_title: "Segt API. Snabb edge. | 3DreamLab",
+  meta_title: "Segt API. Snabb edge. | EdgeReady",
   meta_description: "Latensauditer för 990 € och edge-läslager med fast omfattning för sega lagersaldo-, pris- och PIM-API:er. För byråer och B2B-team.",
   lang_switch_label: "Språk",
 };

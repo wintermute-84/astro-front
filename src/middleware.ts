@@ -67,7 +67,7 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
     if (auth.mode === 'access') return new Response(null, { status: 302, headers: { ...PRIVATE, Location: '/denied/' } });
     return new Response('Authentication required.', {
       status: 401,
-      headers: { ...PRIVATE, 'WWW-Authenticate': 'Basic realm="3DreamLab Edge", charset="UTF-8"' },
+      headers: { ...PRIVATE, 'WWW-Authenticate': 'Basic realm="EdgeReady admin", charset="UTF-8"' },
     });
   }
   ctx.locals.user = auth.user;

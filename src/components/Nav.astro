@@ -15,7 +15,7 @@ const main = onStore ? MAIN_ORIGIN : '';
 ---
 
 <nav class="nav" id="nav">
-  <a href={main + homePath(locale)} class="nav__logo">{SITE_TITLE.toUpperCase()}</a>
+  <a href={main + homePath(locale)} class="nav__logo">{onEdge ? 'EDGEREADY' : SITE_TITLE.toUpperCase()}</a>
   <div class="nav__right">
     <div class="nav__lang-switch" id="lang-switch">
       <button type="button" class="nav__globe" aria-expanded="false" aria-controls="nav-langs" aria-label={s.lang_switch_label}>

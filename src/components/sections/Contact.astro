@@ -15,7 +15,7 @@ const offers = [
   { value: 'ops', label: base.form_opt_ops },
   { value: 'agency', label: base.form_opt_agency },
   { value: 'store', label: base.form_opt_store },
-].filter((o) => defaultOffer !== 'store' || o.value === 'store'); // store site: no edge offers
+].filter((o) => (defaultOffer === 'store') === (o.value === 'store')); // store site: store only; edge site: no store
 ---
 
 <section class="section section--contact" id="contact">

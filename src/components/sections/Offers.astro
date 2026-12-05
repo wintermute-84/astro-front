@@ -1,8 +1,6 @@
 ---
-import { t, lines, homePath, type Locale } from '../../i18n';
-import { STORE_ORIGIN } from '../../lib/storeHost';
+import { t, lines } from '../../i18n';
 
-const locale = (Astro.currentLocale ?? 'en') as Locale;
 const s = t(Astro.currentLocale);
 const next = [
   { step: s.build_step, name: s.build_name_h, price: s.build_price, text: s.build_text },
@@ -46,25 +44,6 @@ const next = [
       ))}
     </div>
 
-    <a class="offer offer--fork reveal" href={STORE_ORIGIN + homePath(locale)}>
-      <span class="offer__step">{s.offers_fork_step}</span>
-      <div class="offer__head">
-        <h3 class="offer__name">{s.offers_fork_name}</h3>
-      </div>
-      <p class="offer__text">{s.offers_fork_text}</p>
-      <span class="link">{s.offers_fork_link}</span>
-    </a>
   </div>
 </section>
 
-<style>
-  .offer--fork {
-    display: block;
-    margin-top: 3rem;
-    color: inherit;
-  }
-  .offer--fork .link {
-    display: inline-block;
-    margin-top: 1.25rem;
-  }
-</style>
