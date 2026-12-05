@@ -54,3 +54,6 @@ const { title, description, image = '/HEAD.jpeg', preloadHero = false, hero = '/
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={new URL(image, Astro.url)} />
+{import.meta.env.PUBLIC_CF_BEACON_TOKEN && (
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: import.meta.env.PUBLIC_CF_BEACON_TOKEN })}></script>
+)}

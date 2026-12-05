@@ -25,6 +25,8 @@ Output goes to `./dist/`.
 
 ## Deploy
 
+Optional: `PUBLIC_CF_BEACON_TOKEN` (Cloudflare Web Analytics, build-time env) adds the cookieless beacon.
+
 ```bash
 pnpm deploy    # or: wrangler deploy
 ```
