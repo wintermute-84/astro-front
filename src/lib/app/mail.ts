@@ -1,11 +1,11 @@
-// All /signup + /app mail: Resend REST API, sender login@3dreamlab.com, key RESEND_OTP_API_KEY.
+// All /signup + /app mail: Resend REST API, sender login@edgeready.io, key RESEND_OTP_API_KEY.
 // Every send counts toward OTP.MAILS_PER_DAY (Resend free: 100/day per account, shared with the contact form).
 import { OTP, logEvent, mailsToday } from './otp.ts';
 
 export type Mail = { to: string; subject: string; text: string; replyTo?: string };
 export type MailEnv = { RESEND_OTP_API_KEY?: string };
 
-const FROM = 'EdgeReady <login@3dreamlab.com>';
+const FROM = 'EdgeReady <login@edgeready.io>';
 
 /**
  * true when Resend accepted it. Never throws; failures are logged without the recipient.

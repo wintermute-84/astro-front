@@ -89,10 +89,10 @@ export const POST: APIRoute = async ({ request }) => {
 
   const resend = new Resend(env.RESEND_API_KEY);
   const { error } = await resend.emails.send({
-    from: '3DreamLab <contact@3dreamlab.com>',
+    from: 'EdgeReady <contact@edgeready.io>',
     to: [env.CONTACT_TO_EMAIL],
     replyTo: email,
-    subject: `3DreamLab ${offer} inquiry (${lang}) from ${sanitizeSubjectValue(name)}`,
+    subject: `EdgeReady ${offer} inquiry (${lang}) from ${sanitizeSubjectValue(name)}`,
     html: `
       <p><strong>Name:</strong> ${escapeHtml(name)}</p>
       <p><strong>Email:</strong> ${escapeHtml(email)}</p>

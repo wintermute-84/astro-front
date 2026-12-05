@@ -112,7 +112,7 @@ const en = {
   footer_privacy: 'Form data is used only to reply to you, never shared.',
   footer_privacy_link: 'Privacy',
   footer_terms_link: 'Terms',
-  store_meta_title: "A fast online store you own | 3DreamLab",
+  store_meta_title: "A fast online store you own | EdgeReady",
   store_meta_description:
     "A new online store for mid-sized shops: fast pages, a live checkout and a shop system you own. No webshop yet, or a slow one? Contact us.",
   store_hero_meta: "for mid-sized shops",
@@ -295,7 +295,7 @@ const fi: Strings = {
   footer_privacy: "Lomakkeen tietoja käytetään vain vastaamiseen, eikä niitä koskaan jaeta eteenpäin.",
   footer_privacy_link: "Tietosuoja (EN)",
   footer_terms_link: "Käyttöehdot (EN)",
-  store_meta_title: "Nopea verkkokauppa, joka on sinun | 3DreamLab",
+  store_meta_title: "Nopea verkkokauppa, joka on sinun | EdgeReady",
   store_meta_description:
     "Uusi verkkokauppa keskikokoisille kaupoille: nopeat sivut, aina ajan tasalla oleva kassa ja kauppajärjestelmä, joka on sinun. Ei vielä verkkokauppaa tai nykyinen on hidas? Ota yhteyttä.",
   store_hero_meta: "keskikokoisille kaupoille",
@@ -474,7 +474,7 @@ const sv: Strings = {
   footer_privacy: "Formulärdata används bara för att svara dig, delas aldrig vidare.",
   footer_privacy_link: "Integritet (EN)",
   footer_terms_link: "Villkor (EN)",
-  store_meta_title: "En snabb webbshop som är er egen | 3DreamLab",
+  store_meta_title: "En snabb webbshop som är er egen | EdgeReady",
   store_meta_description:
     "En ny webbshop för medelstora butiker: snabba sidor, en kassa som alltid är aktuell och ett butikssystem som är ert. Ingen webbshop än, eller en långsam? Kontakta oss.",
   store_hero_meta: "för medelstora butiker",

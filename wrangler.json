@@ -14,7 +14,7 @@
 	"upload_source_maps": true,
 	"routes": [
 		{ "pattern": "3dreamlab.com", "custom_domain": true },
-		{ "pattern": "store.3dreamlab.com", "custom_domain": true },
+		{ "pattern": "store.edgeready.io", "custom_domain": true },
 		{ "pattern": "edgeready.io", "custom_domain": true },
 		{ "pattern": "edgeready.app", "custom_domain": true }
 	],

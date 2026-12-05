@@ -1,7 +1,9 @@
-/** store.3dreamlab.com serves the prerendered /store/ pages at its root; the main host redirects there. */
-export const MAIN_ORIGIN = 'https://3dreamlab.com';
-export const STORE_HOST = 'store.3dreamlab.com';
+/** store.edgeready.io serves the prerendered /store/ pages at its root. */
+export const STORE_HOST = 'store.edgeready.io';
 export const STORE_ORIGIN = `https://${STORE_HOST}`;
+
+const EDGEREADY_SITE = new Set(['edgeready.io', 'edgeready.fi']);
+export const EDGE_ORIGIN = 'https://edgeready.io';
 
 export type HostRoute = { redirect: string; status?: 302 } | { rewrite: string } | { status: 404 } | null;
 
@@ -9,12 +11,10 @@ export type HostRoute = { redirect: string; status?: 302 } | { rewrite: string }
 // for small-project subdomains. The edge landing page is built under /edge/ and served at the site root.
 // ponytail: only worker-first paths (wrangler.json run_worker_first) reach here; deep links to other
 // prerendered pages on these hosts serve the page as-is.
-const EDGEREADY_SITE = new Set(['edgeready.io', 'edgeready.fi']);
-export const EDGE_ORIGIN = 'https://edgeready.io';
 export const PORTAL_HOST = 'edgeready.app';
 export const PORTAL_ORIGIN = `https://${PORTAL_HOST}`;
 // Edge pages/APIs. On *3dreamlab.com they 404 (no redirect either: nothing there may point at edge services).
-const EDGE_PATH = /^\/(?:(fi|sv)\/)?(edge|signup|demo|denied|app|dashboard|terms|privacy)(?:\/|$)|^\/api\/(signup|demo)(?:\/|$)/i;
+const EDGE_PATH = /^\/(?:(fi|sv)\/)?(edge|signup|demo|denied|app|dashboard|terms|privacy|store)(?:\/|$)|^\/api\/(signup|demo)(?:\/|$)/i;
 const normalize = (p: string) => {
   try {
     p = decodeURIComponent(p);
@@ -36,9 +36,9 @@ export function hostRoute(url: URL): HostRoute {
   if (hostname === STORE_HOST) {
     const m = pathname.match(STORE_ROOT);
     if (m) return { rewrite: m[1] ? `/${m[1]}/store/` : '/store/' };
-    // Assets, API and anything with a file extension stay on this host.
+    // Assets, API and anything with a file extension stay on this host; other pages live on edgeready.io.
     if (pathname.startsWith('/api/') || pathname.startsWith('/_astro/') || /\.[a-z0-9]+$/i.test(pathname)) return null;
-    return { redirect: MAIN_ORIGIN + pathname + search };
+    return { redirect: EDGE_ORIGIN + pathname + search };
   }
   if (EDGEREADY_SITE.has(hostname)) {
     const root = pathname.match(STORE_ROOT);
@@ -53,9 +53,5 @@ export function hostRoute(url: URL): HostRoute {
     return null;
   }
   if (hostname === PORTAL_HOST && pathname === '/') return { redirect: '/app/', status: 302 };
-  if (hostname === '3dreamlab.com') {
-    const m = pathname.match(MAIN_STORE);
-    if (m) return { redirect: `${STORE_ORIGIN}${m[1] ? `/${m[1]}/` : '/'}${search}` };
-  }
   return null;
 }

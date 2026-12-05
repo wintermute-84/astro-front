@@ -13,7 +13,7 @@ interface Props {
 }
 
 const path = stripLocale(Astro.url.pathname);
-// Built under /store/ and /edge/, served at the root of store.3dreamlab.com and edgeready.io.
+// Built under /store/ and /edge/, served at the root of store.edgeready.io and edgeready.io.
 const rootOrigin = path === '/store/' ? STORE_ORIGIN : path === '/edge/' ? EDGE_ORIGIN : null;
 const href = (l: Locale | 'x') =>
   rootOrigin ? new URL(homePath(l === 'x' ? 'en' : l), rootOrigin) : new URL(l === 'x' ? path : localePath(l, path), Astro.site);

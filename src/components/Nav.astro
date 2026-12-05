@@ -1,7 +1,6 @@
 ---
-import { SITE_TITLE } from '../consts';
 import { LOCALES, homePath, localePath, stripLocale, t, type Locale } from '../i18n';
-import { MAIN_ORIGIN } from '../lib/storeHost';
+import { EDGE_ORIGIN } from '../lib/storeHost';
 
 const locale = (Astro.currentLocale ?? 'en') as Locale;
 const s = t(locale);
@@ -9,13 +8,13 @@ const strippedPath = stripLocale(Astro.url.pathname);
 // The edge landing page is built under /edge/ and served at the root of edgeready.io.
 const onEdge = strippedPath === '/edge/';
 const onHome = strippedPath === '/' || onEdge;
-// The store page lives on store.3dreamlab.com: main-site links go absolute, language links stay on that host.
+// The store page lives on store.edgeready.io: site links go to edgeready.io, language links stay on that host.
 const onStore = strippedPath === '/store/';
-const main = onStore ? MAIN_ORIGIN : '';
+const main = onStore ? EDGE_ORIGIN : '';
 ---
 
 <nav class="nav" id="nav">
-  <a href={main + homePath(locale)} class="nav__logo">{onEdge ? 'EDGEREADY' : SITE_TITLE.toUpperCase()}</a>
+  <a href={main + homePath(locale)} class="nav__logo">EDGEREADY</a>
   <div class="nav__right">
     <div class="nav__lang-switch" id="lang-switch">
       <button type="button" class="nav__globe" aria-expanded="false" aria-controls="nav-langs" aria-label={s.lang_switch_label}>

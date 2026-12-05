@@ -184,7 +184,7 @@ test('sendMail: posts to Resend, respects daily cap, no key = skipped', async ()
   assert.equal(await sendMail(db, {}, { to: 'a@x.io', subject: 's', text: 't' }, T0, undefined, fake), false);
   assert.equal(await sendMail(db, { RESEND_OTP_API_KEY: 'k' }, { to: 'a@x.io', subject: 's', text: 't' }, T0, undefined, fake), true);
   const body = JSON.parse(String(calls[0].body));
-  assert.equal(body.from, 'EdgeReady <login@3dreamlab.com>');
+  assert.equal(body.from, 'EdgeReady <login@edgeready.io>');
   assert.deepEqual(body.to, ['a@x.io']);
   for (let i = 1; i < OTP.MAILS_PER_DAY; i++) await db.prepare("INSERT INTO events (kind, at) VALUES ('mail', ?)").bind(T0).run();
   assert.equal(await sendMail(db, { RESEND_OTP_API_KEY: 'k' }, { to: 'a@x.io', subject: 's', text: 't' }, T0, undefined, fake), false, 'cap');

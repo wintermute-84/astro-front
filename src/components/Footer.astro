@@ -2,12 +2,12 @@
 import { stripLocale, t } from '../i18n';
 
 const s = t(Astro.currentLocale);
-// /privacy/ is host-specific (EdgeReady notice on edgeready.*, 3dreamlab's own elsewhere); terms are edge-only.
+// Footer renders on edgeready.io and store.edgeready.io (where /privacy/ redirects to edgeready.io).
 const onEdge = stripLocale(Astro.url.pathname) === '/edge/';
 ---
 
 <footer class="footer">
-  <span>© {new Date().getFullYear()} {onEdge ? 'EdgeReady' : '3DreamLab'} · {s.footer_country}</span>
+  <span>© {new Date().getFullYear()} EdgeReady · {s.footer_country}</span>
   <span>{s.footer_privacy}</span>
   <nav class="footer__links" aria-label="Legal">
     <a href="/privacy/" hreflang="en">{s.footer_privacy_link}</a>

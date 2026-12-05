@@ -1,0 +1,60 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - link "EDGEREADY" [ref=e4] [cursor=pointer]:
+      - /url: /
+    - link "← SITE" [ref=e5] [cursor=pointer]:
+      - /url: /
+  - main [ref=e6]:
+    - text: EDGE PREVIEW / INVITE ONLY
+    - heading "REQUEST THE PREVIEW." [level=1] [ref=e7]
+    - paragraph [ref=e8]: "An edge cache in front of your slow stock, price or PIM API, with your own console for rules, purges and usage. The preview is invite-only: we read every request and email you when you're in."
+    - generic [ref=e9]:
+      - group "Tier" [ref=e10]:
+        - generic [ref=e12] [cursor=pointer]:
+          - 'radio "Free preview €0 1,000 requests/day · 1 project · 1 origin · 3 rules · 7-day metrics · 3 purges/day · GET, HEAD · Support: Docs" [checked] [ref=e13]'
+          - generic [ref=e14]:
+            - generic [ref=e15]: Free preview
+            - generic [ref=e16]: €0
+          - generic [ref=e17]: "1,000 requests/day · 1 project · 1 origin · 3 rules · 7-day metrics · 3 purges/day · GET, HEAD · Support: Docs"
+        - generic [ref=e18] [cursor=pointer]:
+          - 'radio "Starter €99/mo 10,000 requests/day · 1 project · 3 origins · 10 rules · 30-day metrics · 200 purges/day · GET, HEAD, POST reads · Support: Email, best effort Request access · manual invoice, nothing charged here" [ref=e19]'
+          - generic [ref=e20]:
+            - generic [ref=e21]: Starter
+            - generic [ref=e22]: €99/mo
+          - generic [ref=e23]: "10,000 requests/day · 1 project · 3 origins · 10 rules · 30-day metrics · 200 purges/day · GET, HEAD, POST reads · Support: Email, best effort"
+          - generic [ref=e24]: Request access · manual invoice, nothing charged here
+        - generic [ref=e25] [cursor=pointer]:
+          - 'radio "Pro €299/mo 100,000 requests/day · 3 projects · 10 origins · 30 rules · 30-day metrics · 1,000 purges/day · GET, HEAD, POST reads · Support: 1 business day Request access · manual invoice, nothing charged here" [ref=e26]'
+          - generic [ref=e27]:
+            - generic [ref=e28]: Pro
+            - generic [ref=e29]: €299/mo
+          - generic [ref=e30]: "100,000 requests/day · 3 projects · 10 origins · 30 rules · 30-day metrics · 1,000 purges/day · GET, HEAD, POST reads · Support: 1 business day"
+          - generic [ref=e31]: Request access · manual invoice, nothing charged here
+      - generic [ref=e32]:
+        - generic [ref=e33]: Work email
+        - textbox "Work email" [ref=e34]
+      - generic [ref=e35]:
+        - generic [ref=e36]: Company (optional)
+        - textbox "Company (optional)" [ref=e37]
+      - generic [ref=e38]:
+        - generic [ref=e39]: Project note (optional)
+        - textbox "Project note (optional)" [ref=e40]:
+          - /placeholder: Which API is slow, roughly how many requests a day?
+      - generic [ref=e41]:
+        - checkbox "I accept the privacy notice and the preview terms." [ref=e42]
+        - generic [ref=e43]:
+          - text: I accept the
+          - link "privacy notice" [ref=e44] [cursor=pointer]:
+            - /url: /privacy/
+          - text: and the
+          - link "preview terms" [ref=e45] [cursor=pointer]:
+            - /url: /terms/
+          - text: .
+      - button "REQUEST ACCESS" [ref=e47] [cursor=pointer]
+  - contentinfo [ref=e48]:
+    - generic [ref=e49]: EDGE / PREVIEW
+    - navigation "Legal" [ref=e50]:
+      - link "Privacy" [ref=e51] [cursor=pointer]:
+        - /url: /privacy/
+      - link "Terms" [ref=e52] [cursor=pointer]:
+        - /url: /terms/

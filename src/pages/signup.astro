@@ -133,7 +133,7 @@ const fmt = (n: number) => n.toLocaleString('en-US');
         callback: (t: string) => (token = t),
         'expired-callback': () => (token = ''),
       });
-    })().catch(() => showError('The captcha could not load. Email contact@3dreamlab.com instead.'));
+    })().catch(() => showError('The captcha could not load. Email contact@edgeready.io instead.'));
     return started;
   }
   form.addEventListener('focusin', startCaptcha, { once: true });
