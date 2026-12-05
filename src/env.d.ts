@@ -8,3 +8,8 @@ declare namespace App {
     customer?: import('./lib/app/session').Customer;
   }
 }
+
+interface ImportMetaEnv {
+  /** Cloudflare Web Analytics site token; beacon is omitted when unset. */
+  readonly PUBLIC_CF_BEACON_TOKEN?: string;
+}

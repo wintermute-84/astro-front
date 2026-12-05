@@ -1,0 +1,218 @@
+---
+// General notice for 3dreamlab.com hosts; served at /privacy/ there (storeHost.ts). /privacy itself is the EdgeReady notice.
+export const prerender = true;
+import '../styles/global.css';
+import syne800 from '@fontsource/syne/files/syne-latin-800-normal.woff2?url';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy · 3DreamLab</title>
+    <meta
+      name="description"
+      content="How 3DreamLab handles personal data sent through contact forms on 3dreamlab.com and its project subdomains."
+    />
+    <link rel="canonical" href="https://3dreamlab.com/privacy/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="preload" as="font" type="font/woff2" href={syne800} crossorigin />
+  </head>
+  <body>
+    <main class="legal">
+      <a class="legal__logo" href="/">3DREAMLAB</a>
+
+      <div class="legal__inner">
+        <h1 class="legal__title">PRIVACY<span class="accent">.</span></h1>
+        <p class="legal__meta">LAST UPDATED 2026-12-05 · VERSION 1</p>
+
+        <div class="legal__body">
+          <p>
+            This notice covers 3dreamlab.com and its project subdomains (such as store.3dreamlab.com). Projects with
+            their own domain have their own notice.
+          </p>
+
+          <h2>Who is responsible</h2>
+          <p>
+            The data controller is a Finnish entity. For privacy requests, contact
+            <a href="mailto:contact@3dreamlab.com">contact@3dreamlab.com</a>.
+          </p>
+
+          <h2>Contact form</h2>
+          <p>
+            When you use a contact form we process your name, email, the topic you pick and your message, only to answer
+            you. They reach our business mailbox as an email and are kept until your inquiry and any follow-up are
+            handled. Legal basis: steps prior to a contract (Art. 6(1)(b)) or our legitimate interest in answering
+            business inquiries (Art. 6(1)(f)).
+          </p>
+          <p>
+            Forms are protected by Cloudflare Turnstile, which may store a short-lived security token in your browser
+            while you complete the form. Legal basis: legitimate interest in keeping bots out (Art. 6(1)(f)).
+          </p>
+
+          <h2>Cookies and analytics</h2>
+          <p>
+            We set no cookies of our own and use no advertising trackers, so there is no cookie banner. We may count page
+            views with Cloudflare Web Analytics, which is cookieless and does not fingerprint visitors.
+          </p>
+
+          <h2>Processors and transfers</h2>
+          <p>
+            Cloudflare, Inc. (hosting, Turnstile, analytics) and Resend (email delivery; EU sending region; Resend keeps
+            message content for about 30 days). Both are US companies, so data may be transferred outside the EEA under
+            the EU-US Data Privacy Framework (Cloudflare) and the EU Standard Contractual Clauses (both). We do not sell
+            personal data.
+          </p>
+
+          <h2>Your rights</h2>
+          <p>
+            You can ask for access, correction, deletion, restriction or a copy of your data, and object to processing
+            based on legitimate interest. Write to <a href="mailto:contact@3dreamlab.com">contact@3dreamlab.com</a>. You
+            can also complain to the Finnish Data Protection Ombudsman (tietosuoja.fi).
+          </p>
+        </div>
+      </div>
+
+      <footer class="legal__foot">
+        <a href="/">Home</a>
+      </footer>
+    </main>
+
+    <style>
+      .legal {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(2rem, 6vh, 4rem);
+        padding: 1.25rem 5vw 2rem;
+        background: var(--black);
+        color: var(--white);
+        overflow-x: hidden;
+      }
+
+      .legal__logo,
+      .legal__meta,
+      .legal__foot {
+        font-family: var(--font-mono);
+        font-size: var(--text-meta);
+        letter-spacing: 0.14em;
+      }
+
+      .legal__logo {
+        align-self: flex-start;
+        font-family: var(--font-heading);
+        font-weight: 800;
+        font-size: var(--text-nav);
+        letter-spacing: 0.12em;
+        padding: 0.9rem 0;
+        margin: -0.9rem 0;
+        color: var(--white);
+        text-decoration: none;
+      }
+
+      .legal__inner {
+        max-width: 42rem;
+        border-top: 2px solid var(--white);
+        padding-top: 1.25rem;
+      }
+
+      .legal__meta {
+        margin: 1rem 0 0;
+        color: #b5b3ad;
+      }
+
+      .legal__title {
+        margin: 0;
+        font-size: var(--heading-lg);
+        line-height: 1.05;
+      }
+
+      .legal__body {
+        margin-top: 1.75rem;
+        font-size: var(--text-body);
+        line-height: 1.6;
+        color: #b5b3ad;
+      }
+
+      .legal__body p {
+        margin: 0 0 1rem;
+      }
+
+      .legal__body h2 {
+        margin: 2rem 0 0.75rem;
+        padding-top: 1rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        font-family: var(--font-heading);
+        font-weight: 800;
+        font-size: 1.25rem;
+        line-height: 1.3;
+        text-transform: uppercase;
+        color: var(--white);
+        letter-spacing: 0.04em;
+      }
+
+      .legal__body h2:first-of-type {
+        margin-top: 0;
+      }
+
+      .legal__body h3 {
+        margin: 1.5rem 0 0.5rem;
+        font-family: var(--font-heading);
+        font-weight: 700;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--white);
+      }
+
+      .legal__body ul {
+        margin: 0 0 1rem;
+        padding-left: 1.25rem;
+      }
+
+      .legal__body li {
+        margin-bottom: 0.35rem;
+      }
+
+      .legal__body a {
+        color: var(--white);
+        text-decoration: underline;
+        text-underline-offset: 0.15em;
+        overflow-wrap: anywhere;
+      }
+
+      .legal__body code {
+        font-family: var(--font-mono);
+        font-size: 0.9em;
+        color: var(--white);
+      }
+
+      .legal__logo:focus-visible,
+      .legal__foot a:focus-visible,
+      .legal__body a:focus-visible {
+        outline: 2px solid var(--white);
+        outline-offset: 3px;
+      }
+
+      .legal__foot {
+        margin-top: auto;
+        color: #9a9a9a;
+      }
+
+      .legal__foot a {
+        display: inline-block;
+        padding: 0.75rem 0;
+        margin: -0.75rem 0;
+        color: #9a9a9a;
+        text-decoration: none;
+      }
+
+      .legal__foot a:hover {
+        color: var(--white);
+        text-decoration: underline;
+      }
+    </style>
+  </body>
+</html>

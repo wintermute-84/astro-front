@@ -14,7 +14,7 @@ import syne800 from '@fontsource/syne/files/syne-latin-800-normal.woff2?url';
       name="description"
       content="How 3DreamLab Edge preview collects, uses, and protects personal data for sign-up, accounts, sessions, and project configuration."
     />
-    <link rel="canonical" href="https://3dreamlab.com/privacy/" />
+    <link rel="canonical" href="https://edgeready.io/privacy/" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="preload" as="font" type="font/woff2" href={syne800} crossorigin />
   </head>
@@ -71,7 +71,8 @@ import syne800 from '@fontsource/syne/files/syne-latin-800-normal.woff2?url';
             We use a strictly necessary HttpOnly cookie <code>app_session</code> containing a random session token; we
             store only a hash of it. Sessions last 30 days or until you log out; logging out ends all sessions. We also
             set a short-lived <code>login_id</code> cookie (10 minutes) that ties a login code to your browser. We do
-            not use analytics or advertising cookies, so we do not show a cookie banner. Cloudflare Turnstile (below) may
+            not use analytics or advertising cookies, so we do not show a cookie banner. We count page views with
+            Cloudflare Web Analytics, which is cookieless and does not fingerprint visitors. Cloudflare Turnstile (below) may
             store a short-lived security token in your browser while you complete a form; this is strictly necessary
             to protect the forms from bots.
           </p>

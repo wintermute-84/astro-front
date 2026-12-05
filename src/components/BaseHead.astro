@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { LOCALES, homePath, localePath, stripLocale, t, type Locale } from '../i18n';
-import { STORE_ORIGIN } from '../lib/storeHost';
+import { EDGE_ORIGIN, STORE_ORIGIN } from '../lib/storeHost';
 
 interface Props {
   title: string;
@@ -13,11 +13,11 @@ interface Props {
 }
 
 const path = stripLocale(Astro.url.pathname);
-// The store pages are built under /store/ but served at the root of store.3dreamlab.com.
-const onStore = path === '/store/';
+// Built under /store/ and /edge/, served at the root of store.3dreamlab.com and edgeready.io.
+const rootOrigin = path === '/store/' ? STORE_ORIGIN : path === '/edge/' ? EDGE_ORIGIN : null;
 const href = (l: Locale | 'x') =>
-  onStore ? new URL(homePath(l === 'x' ? 'en' : l), STORE_ORIGIN) : new URL(l === 'x' ? path : localePath(l, path), Astro.site);
-const canonicalURL = onStore ? href((Astro.currentLocale ?? 'en') as Locale) : new URL(Astro.url.pathname, Astro.site);
+  rootOrigin ? new URL(homePath(l === 'x' ? 'en' : l), rootOrigin) : new URL(l === 'x' ? path : localePath(l, path), Astro.site);
+const canonicalURL = rootOrigin ? href((Astro.currentLocale ?? 'en') as Locale) : new URL(Astro.url.pathname, Astro.site);
 const { title, description, image = '/HEAD.jpeg', preloadHero = false, hero = '/LIGHT' } = Astro.props;
 ---
 
@@ -54,3 +54,6 @@ const { title, description, image = '/HEAD.jpeg', preloadHero = false, hero = '/
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={new URL(image, Astro.url)} />
+{import.meta.env.PUBLIC_CF_BEACON_TOKEN && (
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: import.meta.env.PUBLIC_CF_BEACON_TOKEN })}></script>
+)}

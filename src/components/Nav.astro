@@ -5,8 +5,10 @@ import { MAIN_ORIGIN } from '../lib/storeHost';
 
 const locale = (Astro.currentLocale ?? 'en') as Locale;
 const s = t(locale);
-const onHome = stripLocale(Astro.url.pathname) === '/';
 const strippedPath = stripLocale(Astro.url.pathname);
+// The edge landing page is built under /edge/ and served at the root of edgeready.io.
+const onEdge = strippedPath === '/edge/';
+const onHome = strippedPath === '/' || onEdge;
 // The store page lives on store.3dreamlab.com: main-site links go absolute, language links stay on that host.
 const onStore = strippedPath === '/store/';
 const main = onStore ? MAIN_ORIGIN : '';
@@ -26,14 +28,14 @@ const main = onStore ? MAIN_ORIGIN : '';
       <ul class="nav__langs" id="nav-langs" inert>
         {LOCALES.map((l) => (
           <li>
-            <a href={onStore ? homePath(l) : localePath(l, strippedPath)} hreflang={l} lang={l} class="nav__lang" aria-current={l === locale ? 'page' : undefined}>
+            <a href={onStore || onEdge ? homePath(l) : localePath(l, strippedPath)} hreflang={l} lang={l} class="nav__lang" aria-current={l === locale ? 'page' : undefined}>
               {l.toUpperCase()}
             </a>
           </li>
         ))}
       </ul>
     </div>
-    <a href={`${main}/signup/`} class="nav__link">{s.nav_signup}</a>
+    {onEdge && <a href="/signup/" class="nav__link">{s.nav_signup}</a>}
     {onHome ? (
       <a href="#contact" class="nav__link" data-offer="audit">{s.nav_cta}</a>
     ) : onStore ? (

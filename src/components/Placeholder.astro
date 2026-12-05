@@ -1,0 +1,45 @@
+---
+// 3dreamlab.com root: neutral parent page. Products live on their own (sub)domains, so no links out.
+import '../styles/global.css';
+import syne800 from '@fontsource/syne/files/syne-latin-800-normal.woff2?url';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>3DreamLab</title>
+    <meta name="description" content="3DreamLab, a small studio in Finland." />
+    <link rel="canonical" href="https://3dreamlab.com/" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" as="font" type="font/woff2" href={syne800} crossorigin />
+    {import.meta.env.PUBLIC_CF_BEACON_TOKEN && (
+      <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: import.meta.env.PUBLIC_CF_BEACON_TOKEN })}></script>
+    )}
+  </head>
+  <body>
+    <main class="ph">
+      <h1 class="heading-xl">3DREAMLAB<span class="accent">.</span></h1>
+      <p class="body-text">A small studio in Finland. Projects live on their own sites.</p>
+    </main>
+    <footer class="ph__foot">
+      <span>© {new Date().getFullYear()} 3DreamLab · Finland</span>
+      <a href="/privacy/">Privacy</a>
+    </footer>
+  </body>
+</html>
+
+<style>
+  body { min-height: 100vh; display: flex; flex-direction: column; color: var(--white); }
+  .ph { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; padding: 6rem 5vw; }
+  .ph__foot {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem 2rem;
+    padding: 2rem 5vw; border-top: 1px solid var(--gray-dark); color: var(--gray);
+    font-family: var(--font-mono); font-size: var(--text-meta);
+  }
+  .ph__foot a { text-decoration: underline; text-underline-offset: 0.2em; }
+  .ph__foot a:hover { color: var(--white); }
+</style>
