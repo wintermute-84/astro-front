@@ -51,11 +51,12 @@ export const rows = (r: [string, string][]) =>
 
 /**
  * Email-safe layout (tables + inline styles): black EDGEREADY bar, red rule, white card on paper.
+ * Red accents are borders, not fills: Gmail dark mode recolours fills (red turned pink) but keeps borders.
  * `body` is trusted HTML: escape every user value with esc() / rows() before passing it in.
  */
 export function layout(o: { preheader: string; heading: string; body: string; cta?: { label: string; url: string }; note?: string }): string {
   const cta = o.cta
-    ? `<tr><td style="padding:8px 0 4px"><a href="${esc(o.cta.url)}" style="display:inline-block;background:#ff2400;color:#0a0a0a;font:800 14px ${FONT};letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:14px 24px">${esc(o.cta.label)} &rarr;</a></td></tr>`
+    ? `<tr><td style="padding:8px 0 4px"><a href="${esc(o.cta.url)}" style="display:inline-block;background:#ff2400;border:2px solid #ff2400;color:#0a0a0a;font:800 14px ${FONT};letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:14px 24px">${esc(o.cta.label)} &rarr;</a></td></tr>`
     : '';
   const note = o.note ? `<tr><td style="padding:24px 0 0;font:13px/1.5 ${FONT};color:#888">${o.note}</td></tr>` : '';
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(o.heading)}</title></head>
@@ -64,8 +65,7 @@ export function layout(o: { preheader: string; heading: string; body: string; ct
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f2efe9"><tr><td align="center" style="padding:32px 16px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">
 <tr><td style="background:#0a0a0a;padding:18px 28px;font:800 18px ${FONT};letter-spacing:.12em;color:#fff">EDGEREADY</td></tr>
-<tr><td style="background:#ff2400;height:4px;line-height:4px;font-size:0">&nbsp;</td></tr>
-<tr><td style="background:#fff;padding:32px 28px">
+<tr><td style="background:#fff;border-top:4px solid #ff2400;padding:32px 28px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 <tr><td style="padding:0 0 16px;font:800 24px/1.25 ${FONT};color:#0a0a0a">${esc(o.heading)}</td></tr>
 <tr><td style="font:16px/1.6 ${FONT};color:#333">${o.body}</td></tr>
