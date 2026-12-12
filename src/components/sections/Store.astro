@@ -13,7 +13,7 @@ const pkgs = [
 ---
 
 <section class="section section--hero store-hero" id="store">
-  <SectionBg jpg="/HEAD2.jpg" webp="/HEAD2.webp" webpSm="/HEAD2-960.webp" width={1400} height={901} priority />
+  <SectionBg jpg="/LIGHT.jpg" webp="/LIGHT.webp" webpSm="/LIGHT-960.webp" width={1400} height={830} priority />
   <div class="section__overlay section__overlay--light"></div>
   <span class="section__meta">{s.store_hero_meta}</span>
   <div class="section__inner">
@@ -50,6 +50,8 @@ const pkgs = [
 </section>
 
 <section class="section store-score" id="score">
+  <SectionBg jpg="/HEAD2.jpg" webp="/HEAD2.webp" webpSm="/HEAD2-960.webp" width={1400} height={901} />
+  <div class="section__overlay section__overlay--light"></div>
   <span class="section__meta">{s.store_score_meta}</span>
   <div class="section__inner">
     <h2 class="heading-lg reveal">{lines(s.store_score_h).map((l, i) => <>{i > 0 && <br />}{l}</>)}</h2>

@@ -143,15 +143,15 @@ const en = {
   store_scope_meta: "yours to keep · quoted per shop",
   store_scope_h: 'WHAT YOU GET.',
   store_scope_li1:
-    "The shop system is yours. It is open source, and you choose where it is hosted.",
+    "Open source and yours. Hosted on our infrastructure from €149/month, or on yours.",
   store_scope_li2:
-    "Pages load near-instantly for shoppers anywhere. Cart and checkout are always live, so they never show outdated information.",
+    "Pages load near-instantly anywhere. Cart and checkout always live.",
   store_scope_li3:
-    "Edit a product and the change shows right away. How fresh stock and prices stay is agreed with you up front.",
+    "Product edits show right away. Stock and price freshness agreed up front.",
   store_scope_li4:
-    "Card payments from day one. Local payment methods once we have tested them for your shop.",
+    "Cards from day one. Local payment methods once tested.",
   store_scope_li5:
-    "Moving keeps your products, and old addresses redirect so the pages Google already knows stay findable. Customer accounts and order history if we agree on it.",
+    "Moving keeps your products. Old links redirect, so Google still finds you. Accounts and order history by agreement.",
   store_pkg1_step: '01 · LAUNCH',
   store_pkg1_name: "READY TO SELL",
   store_pkg_for_lbl: "Starting point",
@@ -326,15 +326,15 @@ const fi: Strings = {
   store_scope_meta: "sinun omasi · tarjous kauppakohtaisesti",
   store_scope_h: "MITÄ SAAT.",
   store_scope_li1:
-    "Kauppajärjestelmä on sinun. Se on avointa lähdekoodia, ja sinä päätät, missä sitä ylläpidetään.",
+    "Avointa lähdekoodia ja sinun. Ylläpito meidän infrastruktuurillamme alkaen 149 €/kk, tai omallasi.",
   store_scope_li2:
-    "Sivut aukeavat lähes heti asiakkaille missä tahansa. Ostoskori ja kassa ovat aina ajan tasalla, joten ne eivät näytä vanhentunutta tietoa.",
+    "Sivut aukeavat lähes heti kaikkialla. Ostoskori ja kassa aina ajan tasalla.",
   store_scope_li3:
-    "Muokkaa tuotetta, ja muutos näkyy heti. Varaston ja hintojen päivitystahdista sovitaan kanssasi etukäteen.",
+    "Tuotemuutokset näkyvät heti. Varaston ja hintojen päivitystahti sovitaan etukäteen.",
   store_scope_li4:
-    "Korttimaksut ensimmäisestä päivästä. Paikalliset maksutavat, kun olemme testanneet ne kauppasi kanssa.",
+    "Korttimaksut heti. Paikalliset maksutavat testauksen jälkeen.",
   store_scope_li5:
-    "Siirrossa tuotteet säilyvät, ja vanhat osoitteet ohjataan uusiin, joten Googlen jo tuntemat sivut löytyvät edelleen. Asiakastilit ja tilaushistoria, jos niin sovitaan.",
+    "Siirrossa tuotteet säilyvät. Vanhat linkit ohjataan, joten Google löytää sinut yhä. Asiakastilit ja tilaushistoria sopimuksen mukaan.",
   store_pkg1_step: "01 · KÄYNNISTYS",
   store_pkg1_name: "MYYNTI­VALMIS",
   store_pkg_for_lbl: "Lähtötilanne",
@@ -505,15 +505,15 @@ const sv: Strings = {
   store_scope_meta: "er egen · offert per butik",
   store_scope_h: "DET HÄR FÅR NI.",
   store_scope_li1:
-    "Butikssystemet är ert. Det är öppen källkod, och ni väljer var det ligger.",
+    "Öppen källkod och ert. Drift på vår infrastruktur från 149 €/mån, eller på er egen.",
   store_scope_li2:
-    "Sidorna laddar nästan direkt för kunder var de än är. Varukorg och kassa är alltid aktuella och visar aldrig inaktuell information.",
+    "Sidorna laddar nästan direkt överallt. Varukorg och kassa alltid aktuella.",
   store_scope_li3:
-    "Ändra en produkt så syns ändringen direkt. Hur färska lager och priser ska vara kommer vi överens om i förväg.",
+    "Produktändringar syns direkt. Hur färska lager och priser ska vara avtalas i förväg.",
   store_scope_li4:
-    "Kortbetalning från första dagen. Lokala betalmetoder när vi har testat dem för er butik.",
+    "Kort från första dagen. Lokala betalmetoder när de är testade.",
   store_scope_li5:
-    "Vid flytten följer produkterna med, och gamla adresser pekas om så att sidorna Google redan känner till går att hitta. Kundkonton och orderhistorik om vi kommer överens om det.",
+    "Vid flytt följer produkterna med. Gamla länkar pekas om, så Google hittar er fortfarande. Kundkonton och orderhistorik enligt överenskommelse.",
   store_pkg1_step: "01 · LANSERING",
   store_pkg1_name: "REDO ATT SÄLJA",
   store_pkg_for_lbl: "Utgångsläge",
