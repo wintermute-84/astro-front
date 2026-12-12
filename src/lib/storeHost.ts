@@ -4,6 +4,9 @@ export const STORE_ORIGIN = `https://${STORE_HOST}`;
 
 const EDGEREADY_SITE = new Set(['edgeready.io', 'edgeready.fi']);
 export const EDGE_ORIGIN = 'https://edgeready.io';
+export const EDGE_FI_ORIGIN = 'https://edgeready.fi';
+/** Edge landing per language: Finnish lives at the root of edgeready.fi, en/sv on edgeready.io. */
+export const edgeHome = (l: string) => (l === 'fi' ? `${EDGE_FI_ORIGIN}/` : `${EDGE_ORIGIN}${l === 'en' ? '/' : `/${l}/`}`);
 
 export type HostRoute = { redirect: string; status?: 302 } | { rewrite: string } | { status: 404 } | null;
 
@@ -44,6 +47,7 @@ export function hostRoute(url: URL): HostRoute {
     const root = pathname.match(STORE_ROOT);
     if (root) {
       const lang = root[1] ?? (pathname === '/' && hostname === 'edgeready.fi' ? 'fi' : '');
+      if (lang === 'fi' && hostname === 'edgeready.io') return { redirect: EDGE_FI_ORIGIN + '/' + search };
       return { rewrite: lang ? `/${lang}/edge/` : '/edge/' };
     }
     const m = pathname.match(MAIN_STORE);

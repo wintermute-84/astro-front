@@ -1,6 +1,6 @@
 ---
 import { LOCALES, homePath, localePath, stripLocale, t, type Locale } from '../i18n';
-import { EDGE_ORIGIN } from '../lib/storeHost';
+import { EDGE_ORIGIN, edgeHome } from '../lib/storeHost';
 
 const locale = (Astro.currentLocale ?? 'en') as Locale;
 const s = t(locale);
@@ -27,7 +27,7 @@ const main = onStore ? EDGE_ORIGIN : '';
       <ul class="nav__langs" id="nav-langs" inert>
         {LOCALES.map((l) => (
           <li>
-            <a href={onStore || onEdge ? homePath(l) : localePath(l, strippedPath)} hreflang={l} lang={l} class="nav__lang" aria-current={l === locale ? 'page' : undefined}>
+            <a href={onEdge ? edgeHome(l) : onStore ? homePath(l) : localePath(l, strippedPath)} hreflang={l} lang={l} class="nav__lang" aria-current={l === locale ? 'page' : undefined}>
               {l.toUpperCase()}
             </a>
           </li>

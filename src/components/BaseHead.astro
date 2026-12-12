@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { LOCALES, homePath, localePath, stripLocale, t, type Locale } from '../i18n';
-import { EDGE_ORIGIN, STORE_ORIGIN } from '../lib/storeHost';
+import { STORE_ORIGIN, edgeHome } from '../lib/storeHost';
 
 interface Props {
   title: string;
@@ -14,9 +14,12 @@ interface Props {
 
 const path = stripLocale(Astro.url.pathname);
 // Built under /store/ and /edge/, served at the root of store.edgeready.io and edgeready.io.
-const rootOrigin = path === '/store/' ? STORE_ORIGIN : path === '/edge/' ? EDGE_ORIGIN : null;
-const href = (l: Locale | 'x') =>
-  rootOrigin ? new URL(homePath(l === 'x' ? 'en' : l), rootOrigin) : new URL(l === 'x' ? path : localePath(l, path), Astro.site);
+const rootOrigin = path === '/store/' ? STORE_ORIGIN : path === '/edge/' ? 'edge' : null;
+const href = (l: Locale | 'x') => {
+  const loc = l === 'x' ? 'en' : l;
+  if (rootOrigin === 'edge') return new URL(edgeHome(loc));
+  return rootOrigin ? new URL(homePath(loc), rootOrigin) : new URL(l === 'x' ? path : localePath(l, path), Astro.site);
+};
 const canonicalURL = rootOrigin ? href((Astro.currentLocale ?? 'en') as Locale) : new URL(Astro.url.pathname, Astro.site);
 const { title, description, image = '/HEAD.jpeg', preloadHero = false, hero = '/LIGHT' } = Astro.props;
 ---
@@ -48,12 +51,12 @@ const { title, description, image = '/HEAD.jpeg', preloadHero = false, hero = '/
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image, rootOrigin ?? Astro.url)} />
+<meta property="og:image" content={new URL(image, rootOrigin ? canonicalURL : Astro.url)} />
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:url" content={canonicalURL} />
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={new URL(image, rootOrigin ?? Astro.url)} />
+<meta property="twitter:image" content={new URL(image, rootOrigin ? canonicalURL : Astro.url)} />
 {import.meta.env.PUBLIC_CF_BEACON_TOKEN && (
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: import.meta.env.PUBLIC_CF_BEACON_TOKEN })}></script>
 )}

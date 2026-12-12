@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { hostRoute } from './storeHost.ts';
+import { edgeHome, hostRoute } from './storeHost.ts';
 
 const r = (u: string) => hostRoute(new URL(u));
 
@@ -56,4 +56,15 @@ test('3dreamlab.com and its subdomains 404 every edge path, without redirecting'
   assert.deepEqual(r('https://old.3dreamlab.com/store/'), { status: 404 });
   assert.equal(r('https://edgeready.io/privacy/'), null);
   assert.equal(r('https://astro-front.vlad-kupriyenko.workers.dev/dashboard/'), null);
+});
+
+test('edge landing language homes: fi on edgeready.fi, en/sv on edgeready.io', () => {
+  assert.equal(edgeHome('fi'), 'https://edgeready.fi/');
+  assert.equal(edgeHome('en'), 'https://edgeready.io/');
+  assert.equal(edgeHome('sv'), 'https://edgeready.io/sv/');
+});
+
+test('Finnish landing on edgeready.io moves to edgeready.fi', () => {
+  assert.deepEqual(r('https://edgeready.io/fi/?a=1'), { redirect: 'https://edgeready.fi/?a=1' });
+  assert.deepEqual(r('https://edgeready.fi/fi/'), { rewrite: '/fi/edge/' });
 });
