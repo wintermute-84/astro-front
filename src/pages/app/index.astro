@@ -102,7 +102,7 @@ const planLabel = (p: Plan) => p.toUpperCase();
           <p class="page-sub">
             <span class="mono">{d.tenant.slug}</span> · {planLabel(d.tenant.plan)} ·{' '}
             <b class={`mono status--${d.tenant.status === 'active' ? 'ok' : d.tenant.status === 'suspended' ? 'err' : 'warn'}`}>{d.tenant.status.replace('_', ' ').toUpperCase()}</b>
-            {active && <> · Base URL <span class="mono">https://edge.3dreamlab.com/t/{d.tenant.slug}/</span></>}
+            {active && <> · Base URL <span class="mono">https://edge.edgeready.io/t/{d.tenant.slug}/</span></>}
           </p>
         )
       }

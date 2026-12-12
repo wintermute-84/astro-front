@@ -240,9 +240,9 @@ export interface OriginView {
 
 /** Either proof works: DNS TXT record, or the token served at the well-known URL. */
 export interface Verification {
-  dnsTxtName: string; // _3dreamlab-verify.<host>
-  dnsTxtValue: string; // 3dreamlab-verify=<token>
-  wellKnownUrl: string; // https://<host>/.well-known/3dreamlab-verify.txt
+  dnsTxtName: string; // _edgeready-verify.<host>
+  dnsTxtValue: string; // edgeready-verify=<token>
+  wellKnownUrl: string; // https://<host>/.well-known/edgeready-verify.txt
   wellKnownBody: string; // <token>
 }
 
