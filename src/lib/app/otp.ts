@@ -19,7 +19,7 @@ export const OTP = {
   RESEND_AFTER_S: 60,
   SENDS_PER_EMAIL_HOUR: 4,
   REQUESTS_PER_IP_HOUR: 20,
-  /** Resend free = 100 mails/day per account, shared with the contact form. */
+  /** All app mail per day (Cloudflare Email Service; contact form not counted). */
   MAILS_PER_DAY: 60,
   /** Owner notifications (sign-ups, upgrades, approvals) stop here, keeping the rest for login codes. */
   OWNER_MAILS_UNTIL: 40,

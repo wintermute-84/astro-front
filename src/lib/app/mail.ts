@@ -1,19 +1,20 @@
-// All /signup + /app mail: Resend REST API, sender login@edgeready.io, key RESEND_OTP_API_KEY.
-// Every send counts toward OTP.MAILS_PER_DAY (Resend free: 100/day per account, shared with the contact form).
+// All /signup + /app mail: Cloudflare Email Service via the EMAIL send_email binding, sender login@edgeready.io.
+// Every send counts toward OTP.MAILS_PER_DAY (abuse/cost cap; CF also starts new accounts on a small daily quota).
 import { OTP, logEvent, mailsToday } from './otp.ts';
 
 export type Mail = { to: string; subject: string; text: string; replyTo?: string };
-export type MailEnv = { RESEND_OTP_API_KEY?: string };
+type Sender = { send(m: { from: { email: string; name: string }; to: string; subject: string; text?: string; html?: string; replyTo?: string }): Promise<unknown> };
+export type MailEnv = { EMAIL?: Sender };
 
-const FROM = 'EdgeReady <login@edgeready.io>';
+export const FROM = { email: 'login@edgeready.io', name: 'EdgeReady' };
 
 /**
- * true when Resend accepted it. Never throws; failures are logged without the recipient.
+ * true when Cloudflare accepted it. Never throws; failures are logged without the recipient.
  * `cap`: owner notifications pass OTP.OWNER_MAILS_UNTIL so sign-up spam can't use up the login codes' share.
  */
-export async function sendMail(db: D1Database, env: MailEnv, mail: Mail, now: number, cap: number = OTP.MAILS_PER_DAY, fetchFn: typeof fetch = fetch): Promise<boolean> {
-  if (!env.RESEND_OTP_API_KEY) {
-    console.warn('mail skipped: RESEND_OTP_API_KEY not set');
+export async function sendMail(db: D1Database, env: MailEnv, mail: Mail, now: number, cap: number = OTP.MAILS_PER_DAY): Promise<boolean> {
+  if (!env.EMAIL) {
+    console.warn('mail skipped: EMAIL binding missing');
     return false;
   }
   if ((await mailsToday(db, now)) >= cap) {
@@ -22,15 +23,11 @@ export async function sendMail(db: D1Database, env: MailEnv, mail: Mail, now: nu
   }
   await logEvent(db, 'mail', null, null, now).run();
   try {
-    const res = await fetchFn('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${env.RESEND_OTP_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: FROM, to: [mail.to], subject: mail.subject, text: mail.text, ...(mail.replyTo && { reply_to: mail.replyTo }) }),
-    });
-    if (!res.ok) console.error(`Resend error ${res.status}: ${(await res.text()).slice(0, 200)}`);
-    return res.ok;
+    await env.EMAIL.send({ from: FROM, to: mail.to, subject: mail.subject, text: mail.text, ...(mail.replyTo && { replyTo: mail.replyTo }) });
+    return true;
   } catch (e) {
-    console.error('Resend fetch failed:', e instanceof Error ? e.message : e);
+    const err = e as { code?: string; message?: string };
+    console.error(`Email send failed: ${err.code ?? ''} ${err.message ?? e}`);
     return false;
   }
 }

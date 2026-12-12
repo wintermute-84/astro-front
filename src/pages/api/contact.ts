@@ -1,5 +1,4 @@
 import type { APIRoute } from 'astro';
-import { Resend } from 'resend';
 import { env } from 'cloudflare:workers';
 
 export const prerender = false;
@@ -60,7 +59,7 @@ async function verifyTurnstile(token: string, secret: string, ip: string) {
 }
 
 export const POST: APIRoute = async ({ request }) => {
-  if (!env.RESEND_API_KEY || !env.CONTACT_TO_EMAIL || !env.TURNSTILE_SECRET_KEY) {
+  if (!env.EMAIL || !env.CONTACT_TO_EMAIL || !env.TURNSTILE_SECRET_KEY) {
     return json({ error: 'Server not configured.' }, 500);
   }
 
@@ -87,23 +86,25 @@ export const POST: APIRoute = async ({ request }) => {
   const turnstileOk = await verifyTurnstile(turnstileToken, env.TURNSTILE_SECRET_KEY, ip);
   if (!turnstileOk) return json({ error: 'Captcha verification failed.' }, 422);
 
-  const resend = new Resend(env.RESEND_API_KEY);
-  const { error } = await resend.emails.send({
-    from: 'EdgeReady <contact@edgeready.io>',
-    to: [env.CONTACT_TO_EMAIL],
-    replyTo: email,
-    subject: `EdgeReady ${offer} inquiry (${lang}) from ${sanitizeSubjectValue(name)}`,
-    html: `
+  const text = `Name: ${name}\nEmail: ${email}\nInterested in: ${offer}\n\nWhat's slow:\n${message}`;
+  try {
+    await env.EMAIL.send({
+      from: { email: 'contact@edgeready.io', name: 'EdgeReady' },
+      to: env.CONTACT_TO_EMAIL,
+      replyTo: email,
+      subject: `EdgeReady ${offer} inquiry (${lang}) from ${sanitizeSubjectValue(name)}`,
+      text,
+      html: `
       <p><strong>Name:</strong> ${escapeHtml(name)}</p>
       <p><strong>Email:</strong> ${escapeHtml(email)}</p>
       <p><strong>Interested in:</strong> ${offer}</p>
       <p><strong>What's slow:</strong></p>
       <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
     `,
-  });
-
-  if (error) {
-    console.error('Resend error:', error);
+    });
+  } catch (e) {
+    const err = e as { code?: string; message?: string };
+    console.error(`Email send failed: ${err.code ?? ''} ${err.message ?? e}`);
     return json({ error: 'Failed to send message.' }, 500);
   }
 

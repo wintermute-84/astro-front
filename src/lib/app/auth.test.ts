@@ -177,17 +177,17 @@ test('signup: parse, dedupe pending, per-IP cap, approve → allowlist, reject',
   assert.equal(await db.prepare('SELECT COUNT(*) AS n FROM signup_requests WHERE id = ?').bind(id2).first('n'), 0, 'old rejected purged');
 });
 
-test('sendMail: posts to Resend, respects daily cap, no key = skipped', async () => {
+test('sendMail: sends via the EMAIL binding, respects daily cap, no binding = skipped', async () => {
   const db = testDb();
-  const calls: RequestInit[] = [];
-  const fake = (async (_u: string, init: RequestInit) => (calls.push(init), new Response('{}'))) as unknown as typeof fetch;
-  assert.equal(await sendMail(db, {}, { to: 'a@x.io', subject: 's', text: 't' }, T0, undefined, fake), false);
-  assert.equal(await sendMail(db, { RESEND_OTP_API_KEY: 'k' }, { to: 'a@x.io', subject: 's', text: 't' }, T0, undefined, fake), true);
-  const body = JSON.parse(String(calls[0].body));
-  assert.equal(body.from, 'EdgeReady <login@edgeready.io>');
-  assert.deepEqual(body.to, ['a@x.io']);
-  for (let i = 1; i < OTP.MAILS_PER_DAY; i++) await db.prepare("INSERT INTO events (kind, at) VALUES ('mail', ?)").bind(T0).run();
-  assert.equal(await sendMail(db, { RESEND_OTP_API_KEY: 'k' }, { to: 'a@x.io', subject: 's', text: 't' }, T0, undefined, fake), false, 'cap');
+  const calls: any[] = [];
+  const EMAIL = { send: async (m: unknown) => void calls.push(m) };
+  assert.equal(await sendMail(db, {}, { to: 'a@x.io', subject: 's', text: 't' }, T0), false);
+  assert.equal(await sendMail(db, { EMAIL }, { to: 'a@x.io', subject: 's', text: 't', replyTo: 'r@x.io' }, T0), true);
+  assert.deepEqual(calls[0], { from: { email: 'login@edgeready.io', name: 'EdgeReady' }, to: 'a@x.io', subject: 's', text: 't', replyTo: 'r@x.io' });
+  const failing = { send: async () => { throw Object.assign(new Error('nope'), { code: 'E_X' }); } };
+  assert.equal(await sendMail(db, { EMAIL: failing }, { to: 'a@x.io', subject: 's', text: 't' }, T0), false, 'send error = false, no throw');
+  for (let i = 2; i < OTP.MAILS_PER_DAY; i++) await db.prepare("INSERT INTO events (kind, at) VALUES ('mail', ?)").bind(T0).run();
+  assert.equal(await sendMail(db, { EMAIL }, { to: 'a@x.io', subject: 's', text: 't' }, T0), false, 'cap');
   assert.equal(calls.length, 1);
 });
 

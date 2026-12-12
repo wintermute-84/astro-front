@@ -21,7 +21,7 @@ if (Astro.request.method === 'POST') {
     const email = isPlan(plan) ? await approveRequest(db, id, plan, now) : null;
     if (email) {
       const sent = await sendMail(db, env, approvedMail(email, PORTAL_ORIGIN), now);
-      setFlash(Astro.cookies, sent ? { kind: 'ok', message: `Approved ${email} on ${plan}; "you're in" email sent.` } : { kind: 'err', message: `Approved ${email} on ${plan}, but the email was not sent (key, cap or Resend error). Tell them yourself.` });
+      setFlash(Astro.cookies, sent ? { kind: 'ok', message: `Approved ${email} on ${plan}; "you're in" email sent.` } : { kind: 'err', message: `Approved ${email} on ${plan}, but the email was not sent (binding, cap or send error). Tell them yourself.` });
     } else setFlash(Astro.cookies, { kind: 'err', message: 'Request not found or already decided.' });
   } else if (action === 'reject') {
     const ok = await rejectRequest(db, id, now);
