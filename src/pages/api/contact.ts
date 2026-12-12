@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { env } from 'cloudflare:workers';
+import { layout, rows } from '../../lib/app/mail';
 
 export const prerender = false;
 
@@ -29,15 +30,6 @@ function json(data: Record<string, unknown>, status = 200) {
 
 function isValidEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
-function escapeHtml(str: string) {
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
 }
 
 function sanitizeSubjectValue(str: string) {
@@ -94,13 +86,12 @@ export const POST: APIRoute = async ({ request }) => {
       replyTo: email,
       subject: `EdgeReady ${offer} inquiry (${lang}) from ${sanitizeSubjectValue(name)}`,
       text,
-      html: `
-      <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-      <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-      <p><strong>Interested in:</strong> ${offer}</p>
-      <p><strong>What's slow:</strong></p>
-      <p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>
-    `,
+      html: layout({
+        preheader: `${offer} inquiry from ${name}`,
+        heading: `${offer} inquiry`,
+        body: rows([['Name', name], ['Email', email], ['Interested in', offer], ['Language', lang], ["What's slow", message]]),
+        note: 'Reply to this email to answer them directly.',
+      }),
     });
   } catch (e) {
     const err = e as { code?: string; message?: string };

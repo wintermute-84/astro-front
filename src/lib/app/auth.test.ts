@@ -4,7 +4,7 @@ import { testDb } from './testdb.ts';
 import { OTP, cleanup, hmacHex, randomCode, requestCode, resendCode, safeEqual, verifyCode } from './otp.ts';
 import { completeLogin, deleteUser, endAllSessions, readSession } from './session.ts';
 import { approveRequest, createSignupRequest, parseSignup, rejectRequest } from './signup.ts';
-import { sendMail } from './mail.ts';
+import { codeMail, ownerSignupMail, sendMail } from './mail.ts';
 
 const T0 = 1_760_000_000;
 const pepper = 'test-pepper';
@@ -214,4 +214,15 @@ test('a correct code gives its reserved fail slot back', async () => {
   const r = await requestCode(db, 'a@x.io', 'lid', ctx());
   assert.equal((await verifyCode(db, 'lid', r.code!, ctx(T0 + 1))).ok, true);
   assert.equal(await db.prepare("SELECT COUNT(*) AS n FROM events WHERE kind = 'otp_fail'").first('n'), 0);
+});
+
+test('mail templates: html carries the content and escapes user input', () => {
+  const c = codeMail('a@x.io', '123456');
+  assert.match(c.html!, /123456/);
+  assert.match(c.html!, /EDGEREADY/);
+  const o = ownerSignupMail('me@x.io', { email: 'e@x.io', plan: 'pro', company: '<script>alert(1)</script>', note: 'a & "b"' }, 'https://edgeready.app');
+  assert.doesNotMatch(o.html!, /<script>/);
+  assert.match(o.html!, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);
+  assert.match(o.html!, /a &amp; &quot;b&quot;/);
+  assert.match(o.html!, /href="https:\/\/edgeready.app\/dashboard\/signups"/);
 });

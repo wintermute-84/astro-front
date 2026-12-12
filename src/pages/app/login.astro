@@ -29,7 +29,7 @@ if (Astro.request.method === 'POST') {
     return Astro.redirect('/app/verify', 303);
   }
 }
-const siteKey = env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
+const siteKey = env.TURNSTILE_SITE_KEY ?? '';
 ---
 
 <Bare title="Log in" description="Log in to the EdgeReady preview console." meta="EDGE PREVIEW / LOG IN">

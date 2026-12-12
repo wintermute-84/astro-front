@@ -19,6 +19,8 @@
 		{ "pattern": "edgeready.fi", "custom_domain": true },
 		{ "pattern": "edgeready.app", "custom_domain": true }
 	],
+	// Public Turnstile site key (widget "3dreamlab"). Not PUBLIC_*: those read back empty at runtime.
+	"vars": { "TURNSTILE_SITE_KEY": "0x4AAAAAADVAuRcN6SJU-0m7" },
 	"send_email": [{ "name": "EMAIL" }],
 	"ratelimits": [
 		{ "name": "DASHBOARD_AUTH_LIMITER", "namespace_id": "2001", "simple": { "limit": 3, "period": 60 } },

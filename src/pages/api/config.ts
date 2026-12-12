@@ -6,7 +6,7 @@ export const prerender = false;
 export const GET: APIRoute = async () => {
   return new Response(
     JSON.stringify({
-      turnstileSiteKey: env.PUBLIC_TURNSTILE_SITE_KEY ?? '',
+      turnstileSiteKey: env.TURNSTILE_SITE_KEY ?? '',
     }),
     { headers: { 'Content-Type': 'application/json' } },
   );
