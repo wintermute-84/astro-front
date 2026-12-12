@@ -1,8 +1,10 @@
 ---
-import { t, lines } from '../../i18n';
-
-const s = t(Astro.currentLocale);
+import { t, lines, homePath, type Locale } from '../../i18n';
 import SectionBg from '../SectionBg.astro';
+import { STORE_ORIGIN } from '../../lib/storeHost';
+
+const locale = (Astro.currentLocale ?? 'en') as Locale;
+const s = t(locale);
 ---
 
 <section class="section section--hero" id="hero">
@@ -28,5 +30,22 @@ import SectionBg from '../SectionBg.astro';
       <a href="#contact" class="btn" data-offer="audit">{s.hero_btn}</a>
       <a href="#offers" class="link">{s.hero_link}</a>
     </div>
+    <p class="hero-fork">
+      {s.offers_fork_name} <a href={STORE_ORIGIN + homePath(locale)} class="link">{s.offers_fork_link}</a>
+    </p>
   </div>
 </section>
+
+<style>
+  .hero-fork {
+    margin-top: 2rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-meta);
+    letter-spacing: 0.06em;
+  }
+
+  .hero-fork .link {
+    margin-left: 0.75rem;
+    white-space: nowrap;
+  }
+</style>
