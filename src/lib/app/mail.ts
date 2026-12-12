@@ -56,7 +56,7 @@ export const rows = (r: [string, string][]) =>
  */
 export function layout(o: { preheader: string; heading: string; body: string; cta?: { label: string; url: string }; note?: string }): string {
   const cta = o.cta
-    ? `<tr><td style="padding:8px 0 4px"><a href="${esc(o.cta.url)}" style="display:inline-block;background:#ff2400;border:2px solid #ff2400;color:#0a0a0a;font:800 14px ${FONT};letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:14px 24px">${esc(o.cta.label)} &rarr;</a></td></tr>`
+    ? `<tr><td style="padding:8px 0 4px"><a href="${esc(o.cta.url)}" style="display:inline-block;border:2px solid #ff2400;border-left-width:6px;color:#0a0a0a;font:800 14px ${FONT};letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:14px 24px">${esc(o.cta.label)} &rarr;</a></td></tr>`
     : '';
   const note = o.note ? `<tr><td style="padding:24px 0 0;font:13px/1.5 ${FONT};color:#888">${o.note}</td></tr>` : '';
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>${esc(o.heading)}</title></head>
